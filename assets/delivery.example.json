@@ -1,0 +1,19 @@
+{
+  "agent": {
+    "inbox_dir": "data/agent_inbox",
+    "callback_url": "",
+    "callback_token": "",
+    "callback_secret": ""
+  },
+  "email": {
+    "default_to": "",
+    "smtp_host": "",
+    "smtp_port": 465,
+    "smtp_user": "",
+    "smtp_password": "",
+    "from": "",
+    "smtp_security": "ssl"
+  },
+  "user_email_sqlite": null,
+  "feishu": {"webhook_url": "", "webhook_secret": ""}
+}

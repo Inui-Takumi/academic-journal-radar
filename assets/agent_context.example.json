@@ -1,0 +1,4 @@
+{
+  "user": {"email": "", "id": "user-id", "name": "示例用户"},
+  "agent": {"agent_id": "agent-id", "session_id": "session-id", "callback_url": ""}
+}
