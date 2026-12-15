@@ -40,6 +40,8 @@ python "$HOME/.claude/skills/academic-journal-radar/scripts/setup_radar.py"
 
 ## 自定义追踪范围
 
+想先离线体验时，向 Agent 说“请用 academic-journal-radar 自带的 assets/demo-papers.json 生成一份模拟周报并校验”。[示例快照](assets/demo-papers.json) 中的期刊和论文均为虚构，仅供本地预览。
+
 初始化会打印用户数据目录，默认是 `~/.academic-journal-radar`。重复运行只补齐缺失的模板。首次默认启用 Accident Analysis & Prevention，可换成其他学科。向 Agent 提出“将 Safety Science 加到长期追踪列表，优先关注行人与骑行者安全”即可，也可直接编辑下列文件。
 
 | 用户数据目录中的文件 | 用途 |

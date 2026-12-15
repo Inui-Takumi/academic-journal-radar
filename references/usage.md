@@ -18,6 +18,8 @@ python scripts/manage_journals.py validate
 
 ## 检索和回放
 
+离线试用时运行 `python scripts/orchestrator.py prepare --from-papers assets/demo-papers.json`。这是虚构的单篇示例，生成报告时标明“模拟演示”，只做本地校验，脚本会拒绝提交和投递。快照结构见 [demo-papers.json](../assets/demo-papers.json)。
+
 ```sh
 python scripts/orchestrator.py prepare --days 7 --journal "Accident Analysis & Prevention|0001-4575"
 python scripts/orchestrator.py history --limit 5

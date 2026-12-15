@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "demo": true,
+    "window_since": "2026-01-01",
+    "window_until": "2026-01-07",
+    "journals": [
+      {
+        "name": "Demo Journal (模拟期刊)",
+        "issns": []
+      }
+    ],
+    "tracked_authors": [],
+    "with_full_abstract": 1,
+    "with_tldr_only": 0,
+    "metadata_only": 0,
+    "source_stats": {
+      "Demo Journal (模拟期刊) (demo) :: synthetic": {
+        "fetched": 1,
+        "status": "ok"
+      }
+    },
+    "errors": []
+  },
+  "papers": [
+    {
+      "canonical_id": "demo:001",
+      "journal": "Demo Journal (模拟期刊)",
+      "title": "Simulated example of a pedestrian crossing study",
+      "authors": [
+        "Demo Author"
+      ],
+      "matched_authors": [],
+      "affiliations": [],
+      "published_at": "2026-01-05",
+      "doi": "",
+      "pmid": "",
+      "url": "https://example.org/demo/001",
+      "abstract": "Synthetic example only. A simulated comparison of pedestrian crossing times at two intersections illustrates differences in waiting times. The data do not support causal inference.",
+      "tldr": "",
+      "evidence_level": "abstract",
+      "abstract_source": "synthetic",
+      "sources": [
+        "synthetic"
+      ],
+      "field_sources": {
+        "abstract": "synthetic"
+      }
+    }
+  ]
+}

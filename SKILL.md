@@ -16,6 +16,8 @@ Python 脚本抓取、去重、校验和归档。你负责阅读论文资料、�
 
 ## 抓取与撰写
 
+用户要求用内置样例离线试用时，改用 `python scripts/orchestrator.py prepare --from-papers assets/demo-papers.json`，跳过联网抓取。明确标注“模拟演示”，按下文撰写、校验并预览后结束。
+
 运行 `python scripts/orchestrator.py prepare --days 7`。按需追加一个或多个 `--journal "期刊全称|ISSN"`。保存返回的 run_id、agent_input_path、suggested_report_path。以下 RID 和 FILE 均替换为实际值。已有批次重试先用 `python scripts/orchestrator.py status --run-id RID`，按状态继续。
 
 阅读 agent_input.json 的兴趣、学者及全部分刊论文，检查同目录 papers.json 的 meta.source_stats 和 errors。报告每个失败的数据源，区分全源失败、部分结果、全部已报和确实零新增。全源失败时停止并说明原因。零新增时直接简报，不提交空台账。时间窗口混合注册、发表和入库日期，明确区分本周检索到的记录和本周正式发表的文章。

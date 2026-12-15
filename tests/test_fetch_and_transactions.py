@@ -88,6 +88,19 @@ class Transactions(OfflineCase):
         self.assertFalse(self.step("validate-report", "--report", self.report, code=1)["passed"])
         self.assertFalse(self.ledger.exists())
 
+    def test_demo_is_preview_only(self):
+        result = self.call(orch, "prepare", "--from-papers", io.CODE / "assets/demo-papers.json",
+                           "--run-id", "try1")
+        self.assertEqual(result["new_papers_count"], 1)
+        self.assertTrue(result["suggested_report_path"].endswith("demo-try1.md"))
+        self.report.write_text("# 模拟演示\n## 本期概览\nDemo Journal (模拟期刊)\n"
+                               "## 核心趋势\n单篇证据不足。\n## 分类精读\n模拟过街等待时间比较。\n"
+                               "## 完整新文索引表\nhttps://example.org/demo/001", "utf-8")
+        self.step("validate-report", "--report", self.report)
+        self.step("deliver", "--report", self.report, code=1)
+        self.step("commit", "--force", code=1)
+        self.assertFalse(self.ledger.exists())
+
     def test_failures_and_force_commit(self):
         self.prepare()
         self.step("validate-report", "--report", self.report)

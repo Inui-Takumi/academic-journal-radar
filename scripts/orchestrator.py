@@ -45,13 +45,15 @@ def prepare(args):
         opts.output, opts.seen_file = io.DATA / "latest_papers.json", io.DATA / "seen_papers.json"
         bundle = fetch.run_fetch(opts)
         meta = bundle["meta"]
+    demo = bool(meta.get("demo"))
+    report_name = f"demo-{rid}.md" if demo else f"weekly-{date.today()}.md"
     state = dict(
         run_id=rid, status="prepared", created_at=io.now(), committed=False,
         replay=bool(args.from_papers), new_papers_count=len(bundle["papers"]),
         per_journal_stats=meta["per_journal_stats"],
         papers_sha256=digest((directory / "papers.json").read_bytes()),
         agent_input_path=str(directory / "agent_input.json"),
-        suggested_report_path=str(io.ROOT / "reports" / f"weekly-{date.today()}.md"),
+        suggested_report_path=str(io.ROOT / "reports" / report_name),
         resolved_user_email_masked=None, smtp_ready=False, callback_configured=False,
     )
     try:
@@ -79,6 +81,8 @@ def transition(args, state, directory):
         raise ValueError("暂存论文包已改变，请重新 prepare")
     bundle = json.loads(raw)
     command = args.command
+    if bundle.get("meta", {}).get("demo") and command in ("commit", "deliver"):
+        raise ValueError("模拟数据仅供本地预览和校验")
     if command == "validate-report":
         report = args.report.resolve()
         result = report_validator.validate_report(report, directory / "papers.json")
